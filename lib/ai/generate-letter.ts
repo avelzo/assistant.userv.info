@@ -1,4 +1,5 @@
 import { estimateCostNanodollars } from '@/lib/credits/pricing';
+import { openAiReasoningOptions } from '@/lib/ai/openai-options';
 
 export const MOCK_AI_USAGE = {
   inputTokens: 120,
@@ -96,6 +97,7 @@ export async function generateLetterContent(params: {
     },
     body: JSON.stringify({
       model,
+      ...openAiReasoningOptions(model),
       response_format: { type: 'json_object' },
       messages: [
         {

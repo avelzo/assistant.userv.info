@@ -44,7 +44,8 @@ Notes:
 ```env
 OPENAI_API_KEY=sk-...
 OPENAPI_URL=https://api.openai.com/v1/chat/completions
-OPENAI_MODEL=gpt-4o-mini
+OPENAI_MODEL=gpt-6-luna
+OPENAI_REASONING_EFFORT=low
 STRIPE_SECRET_KEY=sk_test_...
 NEXT_PUBLIC_BASE_URL=http://localhost:3000
 NEXT_PUBLIC_APP_NAME=Assistant Administratif AI
@@ -60,6 +61,11 @@ DATABASE_USERPASS="userPasswd"
 BETTER_AUTH_URL=http://localhost:3000
 BETTER_AUTH_SECRET=change-me
 ```
+
+Pour les modèles GPT-5 et GPT-6 avec raisonnement, les appels JSON utilisent
+`OPENAI_REASONING_EFFORT` (`low` par défaut). Les modèles GPT-4 ne reçoivent pas
+ce paramètre. Le modèle est choisi par `OPENAI_MODEL` ; `gpt-6-luna` est pris en
+charge dans la table d’estimation des coûts, aux tarifs Standard hors cache.
 
 ## Structure
 

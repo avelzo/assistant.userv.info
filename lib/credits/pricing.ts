@@ -1,8 +1,8 @@
 /**
- * Tarifs provider — source : documentation OpenAI (août 2026).
+ * Tarifs texte Standard, hors cache et contexte long — vérifiés le 28 novembre 2026.
  * https://developers.openai.com/api/docs/pricing
  *
- * gpt-4o-mini : 0,15 USD / 1M input, 0,60 USD / 1M output.
+ * gpt-6-luna : 0,10 USD / 1M input, 0,50 USD / 1M output.
  * Les prix évoluent : modifier uniquement cette table.
  *
  * Unité stored : nanodollars USD (1 USD = 1_000_000_000).
@@ -26,6 +26,22 @@ export const PROVIDER_PRICES: ProviderPrice[] = [
     outputNanodollarsPerToken: 600,
     source: 'https://developers.openai.com/api/docs/pricing',
     asOf: '2026-08-15',
+  },
+  {
+    provider: 'openai',
+    model: 'gpt-6-luna',
+    inputNanodollarsPerToken: 100,
+    outputNanodollarsPerToken: 500,
+    source: 'https://developers.openai.com/api/docs/models/gpt-6-luna',
+    asOf: '2026-11-28',
+  },
+  {
+    provider: 'openai',
+    model: 'gpt-5-nano',
+    inputNanodollarsPerToken: 50,
+    outputNanodollarsPerToken: 400,
+    source: 'https://developers.openai.com/api/docs/models/gpt-5-nano',
+    asOf: '2026-11-28',
   },
   {
     provider: 'mock',

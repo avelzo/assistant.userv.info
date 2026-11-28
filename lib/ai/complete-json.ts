@@ -1,5 +1,6 @@
 import { estimateCostNanodollars } from '@/lib/credits/pricing';
 import { MOCK_AI_USAGE } from '@/lib/ai/generate-letter';
+import { openAiReasoningOptions } from '@/lib/ai/openai-options';
 
 export type ProviderJsonResult = {
   content: string;
@@ -58,6 +59,7 @@ export async function completeJsonObject(params: {
     },
     body: JSON.stringify({
       model,
+      ...openAiReasoningOptions(model),
       response_format: { type: 'json_object' },
       messages: [
         { role: 'system', content: params.system },
